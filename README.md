@@ -109,6 +109,13 @@ GitHub Actions for running [CodSpeed](https://codspeed.io) in your CI.
     # Set to "true" to disable. Enabled by default on supported runners.
     # Requires runner v5.4.0 or later.
     disable-memory-capture-stack: ""
+
+    # [OPTIONAL]
+    # Allow the action to complete successfully even if the benchmark results could not be
+    # uploaded to CodSpeed, for instance because a workflow triggered from a fork cannot
+    # access the CodSpeed token. Failures of the benchmarks themselves still fail the
+    # action. Set to "true" to enable. Defaults to "false".
+    allow-upload-failure: "false"
 ```
 
 # Outputs
