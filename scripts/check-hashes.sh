@@ -27,7 +27,7 @@ for VERSION in $VERSIONS; do
   INSTALLER_TMP=$(mktemp)
   trap 'rm -f $INSTALLER_TMP' EXIT
 
-  if ! curl -fsSL "$URL" -o "$INSTALLER_TMP" 2>/dev/null; then
+  if ! curl -fsSL --retry 5 --retry-all-errors "$URL" -o "$INSTALLER_TMP" 2>/dev/null; then
     echo "FAIL  $VERSION - download failed ($URL)"
     FAILED=$((FAILED + 1))
     continue
