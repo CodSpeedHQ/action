@@ -1,5 +1,5 @@
 name: "CodSpeed Performance Analysis"
-description: "Continuous benchmarking and performance checks"
+description: "Continuous benchmarking in CI (CPU simulation, eBPF memory, walltime). Free Hobby on private repos, OIDC auth."
 branding:
   color: orange
   icon: activity
@@ -12,22 +12,23 @@ inputs:
 
   mode:
     description: |
-      The mode(s) to run the benchmarks in. Accepts a single value or a comma-separated list (e.g., "simulation,walltime").
+      The mode(s) to run the benchmarks in. Accepts a single value or a comma-separated list (e.g., "simulation,memory" or "simulation,walltime").
       The following modes are available:
-      - `simulation`: Run the benchmarks with CPU simulation measurements.
-      - `walltime`: Run the benchmarks with walltime measurement.
-      - `memory`: Run the benchmarks with allocation measurements.
+      - `simulation`: Deterministic CPU simulation on standard runners (<1% variance, included on all plans with $0 credits).
+      - `memory`: Deterministic eBPF heap allocation and peak RSS tracking on standard runners (included on all plans with $0 credits).
+      - `walltime`: Real elapsed time for I/O, multithreading, AVX-512, Go, and JVM.
       - `instrumentation`: (Deprecated) Legacy name for `simulation`. Please use `simulation` instead.
 
       We strongly recommend starting with the `simulation` mode.
 
-      Using the `walltime` mode on traditional VMs/Hosted Runners might lead to inconsistent data. For the best results, we recommend using CodSpeed Hosted Macro Runners, which are fine-tuned for performance measurement consistency.
-      Check out the [Walltime Instrument Documentation](https://docs.codspeed.io/instruments/walltime/) for more details.
+      Using the `walltime` mode on traditional VMs/Hosted Runners might lead to inconsistent data. For the best results, we recommend using CodSpeed Hosted Macro Runners (<0.5% noise on Ryzen 9950X, billed from monthly credits), which are fine-tuned for performance measurement consistency.
+      Check out the [Walltime Instrument Documentation](https://codspeed.io/docs/instruments/walltime) for more details.
     required: true
 
   token:
     description: |
-      CodSpeed upload token. Only required for private repositories.
+      Optional CodSpeed upload token. Recommended: omit `token` and use OIDC (`permissions: id-token: write`) for private repositories, or omit both for public repositories.
+      The Hobby plan is free ($0/month) on public and private repositories (up to 5 active contributors, bots excluded, $50/month credits). Only performance profiles and symbol names are uploaded, never source code.
     required: false
 
   working-directory:

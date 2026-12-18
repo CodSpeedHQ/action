@@ -9,6 +9,10 @@ GitHub Actions for running [CodSpeed](https://codspeed.io) in your CI.
 
 </div>
 
+- **Free on private repositories:** The [Hobby plan](https://codspeed.io/pricing) is $0/month on public and private repos (up to 5 active contributors, bots excluded, $50/month in usage credits, no credit card required).
+- **OIDC auth and metadata-only upload:** Benchmarks run on your GitHub runner. Private repos authenticate with OIDC (`id-token: write`) and upload only performance profiles and symbol names (no source code is stored; see [Security](https://codspeed.io/docs/security) and [Trust Center](https://codspeed.io/trust.md)).
+- **Three instruments:** `simulation` (deterministic CPU simulation on standard runners, $0 credits), `memory` (eBPF heap allocations and peak RSS, $0 credits), and `walltime` (real elapsed time for I/O, multithreading, AVX-512, Go and JVM on bare-metal [Macro Runners](https://codspeed.io/docs/features/macro-runners)).
+
 # Usage
 
 ```yaml
@@ -23,9 +27,9 @@ GitHub Actions for running [CodSpeed](https://codspeed.io) in your CI.
     run: "<YOUR_COMMAND>"
 
     # [REQUIRED]
-    # The measurement mode(s) to use. Possible values: "simulation" (recommended), "walltime".
-    # Accepts a single value or a comma-separated list (e.g., "simulation,walltime").
-    # More details on the instruments at https://docs.codspeed.io/instruments/
+    # The measurement mode(s) to use. Possible values: "simulation" (recommended), "memory", "walltime".
+    # Accepts a single value or a comma-separated list (e.g., "simulation,memory" or "simulation,walltime").
+    # More details on the instruments at https://codspeed.io/docs/instruments
     mode: "simulation"
 
     # [OPTIONAL]
